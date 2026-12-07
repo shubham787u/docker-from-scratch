@@ -4,29 +4,3 @@ RUN npm install
 EXPOSE 4000
 CMD [ "node", "index.js" ]
 
-#! It is necessory for all code at a first time,
-# FROM node:latest
-# COPY . .  
-# RUN npm install
-# EXPOSE 4000
-# CMD [ "node", "index.js" ]
-
-
-
-#!In a Dockerfile, comments start with #
-#!This is a full-line comment
-# FROM node:20-alpine
-
-#!Set the working directory
-# WORKDIR /app
-
-# COPY package*.json ./
-# RUN npm install   # ❌ inline comments like this are NOT safe, see below
-
-#! Start the app
-# CMD ["node", "server.js"]
-
-#!----------------------------------------------------
-#! 1 docker build -t my-app[Docker Image name] ---> on vs code terminal
-
-#! 2 docker images

@@ -46,5 +46,29 @@ WARNING! This will remove:
 
 Are you sure you want to continue? [y/N] 
 
+## 10 - Update Image by this command
 
+C:\Users\HP\Desktop\Node App>docker build -t my-node-app:v2 . 
+[+] Building 13.4s (9/9) FINISHED          docker:desktop-linux
+ => [internal] load build definition from dockerfile       0.1s
+ => => transferring dockerfile: 121B                       0.1s
+ => [internal] load metadata for docker.io/library/node:l  2.5s
+ => [auth] library/node:pull token for registry-1.docker.  0.0s
+ => [internal] load .dockerignore                          0.0s
+ => => transferring context: 82B                           0.0s
+ => [internal] load build context                          0.1s
+ => => transferring context: 3.89kB                        0.1s
+ => CACHED [1/3] FROM docker.io/library/node:latest@sha25  0.1s
+ => => resolve docker.io/library/node:latest@sha256:7cac8  0.1s
+ => [2/3] COPY . .                                         0.3s
+ => [3/3] RUN npm install                                  7.2s
+ => exporting to image                                     2.7s
+ => => exporting layers                                    0.8s
+ => => exporting manifest sha256:068fdd53243af66029cd94aa  0.0s
+ => => exporting config sha256:0d9ccd5449195c9ea4d514a65c  0.0s
+ => => exporting attestation manifest sha256:b04b36f6586e  0.0s
+ => => exporting manifest list sha256:6780b0b049c4c8fa96d  0.0s
+ => => naming to docker.io/library/my-node-app:v2          0.0s
+ => => unpacking to docker.io/library/my-node-app:v2       1.6s
 
+ ## 11 - 
