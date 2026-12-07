@@ -89,4 +89,23 @@ CMD ["node", "index.js"]
 * store separetely from the container's filesystem.
 * Changes made in the local project directory are automatically reflected inside the container.
 
-## 10- 
+## 10- C:\Users\HP\Desktop\Node App>npm i nodemon
+* C:\Users\HP\Desktop\Node App>docker run --name my-container -p 4000:4000 --rm
+
+* FROM node:latest
+* RUN npm install -g nodemon
+* WORKDIR /app
+* COPY . .  
+* RUN npm install
+* EXPOSE 4000
+* CMD [ "npm", "run", "dev" ]
+
+* C:\Users\HP\Desktop\Node App>docker run --name my-container -p 4000:4000 --rm -v "C:/Users/HP/Desktop/Node App:/app" my-node-app 
+
+
+## 11- Docker: Compose.yaml File Explained 
+* A tool for managing multiple container easily,
+* A YAML configuration file for definging multi-container,
+* Use YAML syntax (Yet Another Markup Language),
+
+## 12 -
