@@ -1,5 +1,5 @@
 
-## ! It is necessory for all code at a first time,
+## 1- ! It is necessory for all code at a first time,
 # FROM node:latest
 # COPY . .  
 # RUN npm install
@@ -8,7 +8,7 @@
 
 
 
-## !In a Dockerfile, comments start with #
+## 2 - !In a Dockerfile, comments start with #
 ##  !This is a full-line comment
 # FROM node:20-alpine
 
@@ -22,7 +22,7 @@
 # CMD ["node", "server.js"]
 
 ## !----------------------------------------------------
-## ! 1 docker build -t my-app[Docker Image name] ---> on vs code terminal
+## 3- ! 1 docker build -t my-app[Docker Image name] ---> on vs code terminal
 
 ##  ! 2 docker images
 
@@ -35,3 +35,16 @@ docker-playground/
 ├── 04-volumes-networks/
 ├── 05-mern-app/          # full React + Express + Mongo setup
 └── README.md             # notes and commands cheatsheet
+
+## 9 - Valumes Explained
+C:\Users\HP\Desktop\Node App>docker system prune -a
+WARNING! This will remove:
+  - all stopped containers
+  - all networks not used by at least one container
+  - all images without at least one container associated to them
+  - all build cache
+
+Are you sure you want to continue? [y/N] 
+
+
+
