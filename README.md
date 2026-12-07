@@ -36,7 +36,7 @@ docker-playground/
 ├── 05-mern-app/          # full React + Express + Mongo setup
 └── README.md             # notes and commands cheatsheet
 
-## 9 - Valumes Explained
+## 9 - Valumes Explained part - 1
 C:\Users\HP\Desktop\Node App>docker system prune -a
 WARNING! This will remove:
   - all stopped containers
@@ -71,4 +71,23 @@ C:\Users\HP\Desktop\Node App>docker build -t my-node-app:v2 .
  => => naming to docker.io/library/my-node-app:v2          0.0s
  => => unpacking to docker.io/library/my-node-app:v2       1.6s
 
- ## 11 - 
+ ## 11 - Here's a corrected version
+ FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci --omit=dev
+
+COPY . .
+
+ENV NODE_ENV=production
+EXPOSE 4000
+
+USER node
+CMD ["node", "index.js"]
+
+## 12 - Valumes Explained part - 2
+* A valume is storage mechanism,
+* store separetely from the container's filesystem.
+* Changes made in the local project directory are automatically reflected inside the container.
