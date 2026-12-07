@@ -108,4 +108,145 @@ CMD ["node", "index.js"]
 * A YAML configuration file for definging multi-container,
 * Use YAML syntax (Yet Another Markup Language),
 
-## 12 -
+## 12 - C:\Users\HP\Desktop\Node App>docker compose up
+* make automatic docker image file and run it, by using this command,
+
+* C:\Users\HP\Desktop\Node App>docker compose up
+[+] Building 10.9s (13/13) FINISHED                             
+ => [internal] load local bake definitions                 0.0s
+ => => reading from stdin 505B                             0.0s
+ => [internal] load build definition from dockerfile       0.1s
+ => => transferring dockerfile: 162B                       0.1s
+ => [internal] load metadata for docker.io/library/node:l  1.9s
+ => [auth] library/node:pull token for registry-1.docker.  0.0s
+ => [internal] load .dockerignore                          0.0s
+ => => transferring context: 100B                          0.0s
+ => [1/5] FROM docker.io/library/node:latest@sha256:7cac8  0.1s
+ => => resolve docker.io/library/node:latest@sha256:7cac8  0.1s
+ => [internal] load build context                          0.0s
+ => => transferring context: 5.08kB                        0.0s
+ => CACHED [2/5] RUN npm install -g nodemon                0.0s
+ => CACHED [3/5] WORKDIR /app                              0.0s
+ => [4/5] COPY . .                                         0.2s
+ => [5/5] RUN npm install                                  4.8s
+ => exporting to image                                     2.1s
+ => => exporting layers                                    0.4s
+ => => exporting manifest sha256:afaf93b2fdc149cfe83e2ed6  0.0s
+ => => exporting config sha256:54004964333e9aae0b89d16106  0.0s
+ => => exporting attestation manifest sha256:a84041bbb519  0.0s
+ => => exporting manifest list sha256:22c41e0c3d48797fd69  0.0s
+ => => naming to docker.io/library/nodeapp-img:latest      0.0s
+ => => unpacking to docker.io/library/nodeapp-img:latest   1.4s
+ => resolving provenance for metadata file                 0.0s
+[+] up 3/3
+ ✔ Image nodeapp-img       Built                           24.8s
+ ✔ Network nodeapp_default Created                          0.1s
+ ✔ Container my_container  Created                          0.3s
+Attaching to my_container
+my_container  | 
+my_container  | > node-app@1.0.0 dev
+my_container  | > nodemon --legacy-watch index.js
+my_container  | 
+my_container  | [nodemon] 3.1.14
+my_container  | [nodemon] to restart at any time, enter `rs`
+my_container  | [nodemon] watching path(s): *.*
+my_container  | [nodemon] watching extensions: js,mjs,cjs,json
+my_container  | [nodemon] starting `node index.js`
+my_container  | App is running on prot no 👍: 4000
+
+## 13 - Docker: How to Upload Image on Docker Hub
+* 
+C:\Users\HP\Desktop\Node App>docker build -t shubham5480/my-node-app .      
+[+] Building 14.7s (11/11) FINISHED        docker:desktop-linux
+ => [internal] load build definition from dockerfile       0.2s
+ => => transferring dockerfile: 162B                       0.1s
+ => [internal] load metadata for docker.io/library/node:l  3.4s
+ => [auth] library/node:pull token for registry-1.docker.  0.0s
+ => [internal] load .dockerignore                          0.1s
+ => => transferring context: 100B                          0.0s
+ => [1/5] FROM docker.io/library/node:latest@sha256:7cac8  0.1s
+ => => resolve docker.io/library/node:latest@sha256:7cac8  0.1s
+ => [internal] load build context                          0.2s
+ => => transferring context: 7.41kB                        0.1s
+ => CACHED [2/5] RUN npm install -g nodemon                0.0s
+ => CACHED [3/5] WORKDIR /app                              0.0s
+ => [4/5] COPY . .                                         0.2s
+ => [5/5] RUN npm install                                  7.4s
+ => exporting to image                                     2.6s
+ => => exporting layers                                    0.7s
+ => => exporting manifest sha256:3e960705ab3134f503f23fc3  0.0s
+ => => exporting config sha256:b518edd257b0c769e10cb3fd55  0.0s
+ => => exporting attestation manifest sha256:00f8cf8f1e84  0.0s
+ => => exporting manifest list sha256:e2356f081d2d3acda45  0.0s
+ => => naming to docker.io/shubham5480/my-node-app:latest  0.0s
+ => => unpacking to docker.io/shubham5480/my-node-app:lat  1.6s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/syws75qa8b58wzldx5kj9yuuh
+
+* And check it by - docker images,
+
+## 14 - Clone the Docker Image from Docker Hub - 
+* C:\Users\HP\Desktop\Node App>docker pull shubham5480/my-node-app 
+Using default tag: latest
+latest: Pulling from shubham5480/my-node-app
+54a0408b6d3e: Already exists 
+f0be6780dc18: Already exists 
+e549f9f54b60: Already exists 
+dc4bc93348d3: Pull complete 
+133e21d3e00f: Already exists 
+4cd4e6e68ace: Pull complete 
+02fe839e34d3: Already exists 
+3559f793de7d: Pull complete 
+019d4a00be97: Already exists 
+3aec4b1711d6: Pull complete 
+c2acb1a7e244: Already exists 
+44136fa355b3: Download complete 
+f5778cdabbc7: Download complete 
+Digest: sha256:e2356f081d2d3acda450ce4ef1f93b4bd8687e93fa15ae2a34e56f15f6e3eed6
+Status: Downloaded newer image for shubham5480/my-node-app:latest
+docker.io/shubham5480/my-node-app:latest
+
+## 15 - Docker: How to Host Image on Play with Docker
+
+*  
+C:\Users\HP\Desktop\Node App> docker buildx build --platform linux/amd64 -t shubham5480/my-node .
+[+] Building 11.9s (11/11) FINISHED        docker:desktop-linux
+ => [internal] load build definition from dockerfile       0.1s
+ => => transferring dockerfile: 162B                       0.0s
+ => [internal] load metadata for docker.io/library/node:l  1.9s
+ => [auth] library/node:pull token for registry-1.docker.  0.0s
+ => [internal] load .dockerignore                          0.0s
+ => => transferring context: 100B                          0.0s
+ => [1/5] FROM docker.io/library/node:latest@sha256:7cac8  0.1s
+ => => resolve docker.io/library/node:latest@sha256:7cac8  0.1s
+ => [internal] load build context                          0.1s
+ => => transferring context: 9.30kB                        0.0s
+ => CACHED [2/5] RUN npm install -g nodemon                0.0s
+ => CACHED [3/5] WORKDIR /app                              0.0s
+ => [4/5] COPY . .                                         0.1s
+ => [5/5] RUN npm install                                  6.5s
+ => exporting to image                                     2.7s
+ => => exporting layers                                    0.9s
+ => => exporting manifest sha256:9b6475f91da74a5aa55f6846  0.0s
+ => => exporting config sha256:4e0584b546b47e32070b3552dd  0.0s
+ => => exporting attestation manifest sha256:55e746e0baae  0.0s
+ => => exporting manifest list sha256:0c48ee47119719a019c  0.0s
+ => => naming to docker.io/shubham5480/my-node:latest      0.0s
+ => => unpacking to docker.io/shubham5480/my-node:latest   1.4s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/kty85jxsyeyfl0q6m77v8c4qe
+
+## imp - C:\Users\HP\Desktop\Node App> docker images
+                                            i Info →   U  In Use
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+shubham5480/my-node-app:latest
+                e2356f081d2d       1.83GB          456MB    U   
+shubham5480/my-node:latest
+                0c48ee471197       1.83GB          456MB        
+
+C:\Users\HP\Desktop\Node App>
+C:\Users\HP\Desktop\Node App>
+
+## 16 - play with Docker - 
+* Play with docker is a platform where our images run here for time limit of 4 hours only and do not need to run on local it on the docker desktop.
+
