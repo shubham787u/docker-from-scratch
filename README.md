@@ -250,3 +250,204 @@ C:\Users\HP\Desktop\Node App>
 ## 16 - play with Docker - 
 * Play with docker is a platform where our images run here for time limit of 4 hours only and do not need to run on local it on the docker desktop.
 
+## Notes Points--------
+* Build the image first, if you haven't:
+bash
+docker build -t my-node-app .
+
+* Other versions:
+
+bash
+# Simple run, no live reload
+docker run -p 4000:4000 my-node-app
+
+# Run in the background (detached)
+docker run -d --name my-container -p 4000:4000 my-node-app
+
+# Run your Docker Hub image
+docker run -p 4000:4000 shubham5480/my-node-app
+
+* Useful commands after that:
+bash
+docker ps                    # running containers
+docker logs my-container     # see output
+docker stop my-container     # stop it
+
+* You can skip all of this with Compose, which already has your settings in compose.yaml:
+
+bash
+docker compose up
+
+Then open http://localhost:4000.
+
+## Docker interview commands
+## 1. Images
+bash
+
+docker build -t myapp:v1 .           # build image from Dockerfile
+docker images                        # list images
+docker pull node:20-alpine           # download image
+docker push username/myapp:v1        # upload to Docker Hub
+docker tag myapp:v1 username/myapp:v1  # rename/tag an image
+docker rmi <image>                   # remove image
+docker image prune -a                # remove unused images
+docker history <image>               # see image layers
+
+## 2. Containers
+bash
+docker run -d -p 4000:4000 --name app myapp   # run in background
+docker run -it ubuntu bash                    # interactive terminal
+docker run --rm myapp                         # auto-delete after stop
+docker ps                                     # running containers
+docker ps -a                                  # all containers
+docker stop <container>                       # graceful stop
+docker start <container>                      # start stopped container
+docker restart <container>
+docker rm <container>                         # remove container
+docker rm -f <container>                      # force remove
+docker container prune                        # remove all stopped containers
+
+## 3. Debugging
+bash
+docker logs <container>              # view logs
+docker logs -f <container>           # follow logs live
+docker exec -it <container> sh       # open shell inside running container
+docker inspect <container>           # full details (IP, mounts, env)
+docker stats                         # CPU/memory usage
+docker top <container>               # processes inside container
+
+## 4. Volumes
+bash
+docker volume create mydata
+docker volume ls
+docker volume inspect mydata
+docker volume rm mydata
+docker run -v mydata:/app/data myapp          # named volume
+docker run -v "$(pwd)":/app myapp             # bind mount
+
+## 5. Networks
+bash
+docker network ls
+docker network create mynet
+docker run --network mynet --name api myapp
+docker network inspect mynet
+
+##  6. Docker Compose
+
+docker compose up                # start services
+docker compose up -d             # in background
+docker compose up --build        # rebuild images first
+docker compose down              # stop and remove
+docker compose down -v           # also remove volumes
+docker compose ps
+docker compose logs -f
+docker compose exec <service> sh
+
+## 7. Cleanup
+bash
+docker system prune              # unused containers, networks, dangling images
+docker system prune -a           # also all unused images
+docker system df                 # disk usage
+
+##  8. Dockerfile instructions
+Instruction	 - Purpose
+
+FROM	- Base image
+WORKDIR	- Set working directory
+COPY	- Copy files into image
+ADD	- Like COPY, plus URLs and tar extraction
+RUN	- Execute at build time
+CMD	- Default command at run time (can be overridden)
+ENTRYPOINT	- Fixed command at run time
+ENV	- Set environment variable
+ARG	- Build-time variable
+EXPOSE -	Document the port
+VOLUME	- Declare mount point
+USER	- Run as non-root user
+
+## Common interview questions with short answers ---
+
+1. Image vs container?
+An image is a read-only blueprint. A container is a running instance of it.
+
+2. CMD vs ENTRYPOINT?
+CMD provides the default command and can be overridden at docker run. ENTRYPOINT is the fixed executable, and arguments are appended to it.
+
+3. COPY vs ADD?
+COPY just copies files. ADD can also extract tar files and download URLs. Prefer COPY.
+
+4. RUN vs CMD?
+RUN executes during build and creates a layer. CMD executes when the container starts.
+
+5. What is a volume, and why use it?
+It is storage outside the container's filesystem. It persists data after the container is deleted and allows sharing between containers.
+
+6. Bind mount vs volume?
+A bind mount links a specific host path. A volume is managed by Docker. Use bind mounts for development and volumes for production data.
+
+7. EXPOSE vs -p?
+EXPOSE is only documentation. -p actually publishes the port to the host.
+
+8. How do you reduce image size?
+Use alpine or slim base images, use multi-stage builds, add a .dockerignore, and combine RUN commands.
+
+9. How does layer caching work?
+Each instruction creates a layer. If a layer and everything above it are unchanged, Docker reuses the cache. That's why you copy package.json and run npm install before copying the rest of the code.
+
+10. Docker vs virtual machine?
+Containers share the host OS kernel, so they are lightweight and start in seconds. VMs run a full OS each and are heavier.
+
+11. What does docker compose do?
+It defines and runs multi-container apps from a single YAML file.
+
+12. How do containers communicate?
+Through a shared Docker network, using the service or container name as hostname.
+
+13. How do you pass environment variables?
+
+bash
+docker run -e PORT=4000 myapp
+docker run --env-file .env myapp
+
+14. Why not use node:latest in production?
+It's large and its version can change unexpectedly. Pin a version such as node:20-alpine.
+
+15. What is multi-stage build?
+
+dockerfile----------------
+
+FROM node:20 AS build
+WORKDIR /app
+COPY . .
+RUN npm ci && npm run build
+
+FROM node:20-alpine
+COPY --from=build /app/dist ./dist
+CMD ["node", "dist/index.js"]
+
+
+## MERN-specific example-----
+yaml file
+
+services:
+  mongo:
+    image: mongo
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/mydb
+    depends_on:
+      - mongo
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+
+volumes:
+  mongo-data:
